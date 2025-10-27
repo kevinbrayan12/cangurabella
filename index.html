@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta para Juneia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            perspective: 1000px;
+        }
+
+        .closed-envelope {
+            width: 300px;
+            height: 200px;
+            background: linear-gradient(135deg, #e91e63, #ad1457);
+            margin: 0 auto;
+            position: relative;
+            border-radius: 5px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .closed-envelope:hover {
+            transform: scale(1.05);
+        }
+
+        .closed-envelope:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(135deg, #f48fb1, #e91e63);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            border-radius: 5px 5px 0 0;
+        }
+
+        .closed-envelope:after {
+            content: '💌';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 40px;
+            color: white;
+        }
+
+        .letter {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            transform: rotateX(-90deg);
+            transform-origin: top;
+            transition: transform 1s ease;
+            opacity: 0;
+            z-index: -1;
+        }
+
+        .letter.open {
+            transform: rotateX(0);
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .letter-content {
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .letter-content h1 {
+            text-align: center;
+            color: #e91e63;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .letter-content p {
+            margin-bottom: 15px;
+            font-size: 18px;
+            text-align: justify;
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 30px;
+            font-style: italic;
+            color: #e91e63;
+            font-weight: bold;
+        }
+
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #e91e63;
+            opacity: 0;
+            animation: float 5s linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        .music-control i {
+            font-size: 24px;
+            color: #e91e63;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="closed-envelope" id="envelope">
+            <div class="hearts" id="hearts"></div>
+        </div>
+        
+        <div class="letter" id="letter">
+            <div class="letter-content">
+                <h1>Para mi amada Juneia</h1>
+                
+                <p>Mi amada juenia</p>
+                
+                <p>Hoy celebramos 11 meses juntos, y cada día a tu lado ha sido un regalo de Dios. Estos meses me han llenado de paz, se acuerda cuando eran meses oscuros.</p>
+                
+                <p>Pero ahora estoy muy feliz contigo, agradezco que haya cofiado en mi, eres la luz  ilumina mis días y la calma que tranquiliza mis noches. Tu sonrisa es mi mayor motivación y tu amor, mi mayor fortuna.</p>
+                
+                <p>Miro hacia el futuro y solo puedo verte a ti a mi lado. Tengo tantos planes hermosos para nosotros: viajes que queremos hacer, sueños que deseamos cumplir juntos, y una vida llena de amor y complicidad.</p>
+                
+                <p>Quiero construir contigo un hogar lleno de risas, donde cada día sea una nueva aventura. Quiero despertar a tu lado por las mañanas y dormir abrazado a ti cada noche. Quiero ser testigo de todos tus logros y apoyarte en cada desafío.</p>
+                
+                <p>Estos 11 meses son solo el comienzo de nuestra historia. Prometo amarte, respetarte y cuidarte todos los días de mi vida. Eres mi persona preferida en este mundo, y no puedo esperar para vivir todos los momentos que nos quedan por delante.</p>
+                
+                <p>Con todo mi amor.</p>
+                
+                <div class="signature">para siempre tu canguro</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="music-control" id="musicControl">
+        <i>♪</i>
+    </div>
+    
+    <audio id="backgroundMusic" loop>
+        <source src="cancion.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const envelope = document.getElementById('envelope');
+            const letter = document.getElementById('letter');
+            const heartsContainer = document.getElementById('hearts');
+            const musicControl = document.getElementById('musicControl');
+            const backgroundMusic = document.getElementById('backgroundMusic');
+            let musicPlaying = false;
+            
+            // Función para crear corazones flotantes
+            function createHearts() {
+                for (let i = 0; i < 20; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerHTML = '❤';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDelay = Math.random() * 5 + 's';
+                    heartsContainer.appendChild(heart);
+                }
+            }
+            
+            // Abrir la carta
+            envelope.addEventListener('click', function() {
+                envelope.style.display = 'none';
+                letter.classList.add('open');
+                createHearts();
+                
+                // Intentar reproducir música automáticamente
+                setTimeout(() => {
+                    backgroundMusic.play().then(() => {
+                        musicPlaying = true;
+                        musicControl.innerHTML = '<i>⏸</i>';
+                    }).catch(error => {
+                        console.log('La reproducción automática fue bloqueada:', error);
+                        musicControl.classList.remove('hidden');
+                    });
+                }, 1000);
+            });
+            
+            // Control de música
+            musicControl.addEventListener('click', function() {
+                if (musicPlaying) {
+                    backgroundMusic.pause();
+                    musicControl.innerHTML = '<i>♪</i>';
+                    musicPlaying = false;
+                } else {
+                    backgroundMusic.play();
+                    musicControl.innerHTML = '<i>⏸</i>';
+                    musicPlaying = true;
+                }
+            });
+            
+            // Mostrar control de música si la reproducción automática falla
+            backgroundMusic.addEventListener('play', function() {
+                musicControl.classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
